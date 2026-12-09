@@ -6,7 +6,7 @@ public:
      int sum=0;
      int maxsum=0;
      while(i<j){
-        if(height[i]<height[j]){
+        if(height[i]<=height[j]){
             sum=height[i]*(j-i);
             maxsum=max(sum, maxsum);
             i++;
