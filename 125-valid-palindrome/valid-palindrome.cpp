@@ -1,18 +1,15 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        string res="";
+      string res="";
+        
         for(int i=0;i<s.length();i++){
-            if(s[i]>='A' && s[i]<='Z'){
-                s[i]=s[i]-'A'+'a';
-            }
-            
-        }
-        for(int i=0;i<s.length();i++){
-            if((s[i]>='a' && s[i]<='z') ||(s[i]>='0' && s[i]<='9')){
+            if(isalnum(s[i])){
+                if(isupper(s[i])){
+                    s[i]=tolower(s[i]);
+                }
                 res+=s[i];
             }
-
         }
         int i=0;
         int j=res.length()-1;
