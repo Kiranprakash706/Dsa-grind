@@ -1,24 +1,18 @@
 class Solution {
 public:
     int maxOperations(vector<int>& nums, int k) {
-        sort(nums.begin(), nums.end());
-        int i=0;
-        int j=nums.size()-1;
+        unordered_map<int, int> mapp;
         int ans=0;
-        while(i<j){
-            if(nums[i]+nums[j]==k){
+        for(int i=0;i<nums.size();i++){
+            int tar=k-nums[i];
+            if(mapp.count(tar) && mapp[tar]>0){
                 ans++;
-                i++;
-                j--;
-            }
-            else if(nums[i]+nums[j]<k){
-                    i++;
-
+                mapp[tar]--;
             }
             else{
-                j--;
+                mapp[nums[i]]++;
             }
         }
-        return ans ;
+        return ans;
     }
 };
