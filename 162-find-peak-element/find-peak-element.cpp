@@ -8,15 +8,14 @@ public:
             int mid=lb+(hb-lb)/2;
             if(nums[mid]<nums[mid+1]){
                 lb=mid+1;
-                ans=mid+1;
 
             }
             else{
-                ans=mid;
+            
                 hb=mid;
             }
         }
           
-        return ans;
+        return lb;
     }
 };
