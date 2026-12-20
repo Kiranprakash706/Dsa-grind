@@ -9,10 +9,10 @@ bool possible(int mid, vector<int>candies, long long k){
     return (cnt>=k);
 }
     int maximumCandies(vector<int>& candies, long long k) {
-        long long  a =accumulate(candies.begin(), candies.end(),0LL);
-        if(a<k){
-            return 0;
-        }
+        // long long  a =accumulate(candies.begin(), candies.end(),0LL);
+        // if(a<k){
+        //     return 0;
+        // }
         long long  ans=0;
         long long  lb=1;
         long  long  hb=*max_element(candies.begin(), candies.end());
