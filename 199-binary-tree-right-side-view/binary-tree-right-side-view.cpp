@@ -11,30 +11,31 @@
  */
 class Solution {
 public:
-void helper(TreeNode* root,map<int, int >&mapp,int num){
+unordered_map<int, bool>mapp;
+vector<int>ans;
+void helper(TreeNode* root, int level){
     if(!root){
-        return ;
+        return;
     }
-    if(mapp.find(num)==mapp.end()){
-        mapp[num]=root->val;
+    if(!mapp.count(level)){
+        mapp[level]=true;
+        ans.push_back(root->val);
     }
-    helper(root->right, mapp, num+1);
-    helper(root->left, mapp, num+1);
+    if(root->right){
+        helper(root->right, level+1);
+    }
+    if(root->left){
+        helper(root->left, level +1);
+    }
 
 }
     vector<int> rightSideView(TreeNode* root) {
         if(!root){
             return {};
         }
-        map<int , int>mapp;
-        mapp[0]=root->val;
-        int num=0;
-         helper(root->right, mapp, num+1);
-         helper(root->left, mapp, num+1);
-         vector<int>ans;
-         for(auto &i:mapp){
-            ans.push_back(i.second);
-         }
+
+         helper(root, 0);
          return ans;
+        
     }
 };
