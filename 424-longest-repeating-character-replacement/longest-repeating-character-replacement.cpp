@@ -13,10 +13,10 @@ public:
         while((r-l+1) - maxfreq > k){
             mapp[s[l]]--;
             l++;
-            maxfreq=0;
-                for(auto it:mapp){
-                    maxfreq=max(maxfreq, it.second);
-                }
+            // maxfreq=0;
+            //     for(auto it:mapp){
+            //         maxfreq=max(maxfreq, it.second);
+            //     }
 
         }
         temp_len=r-l+1;
