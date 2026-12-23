@@ -15,25 +15,27 @@ public:
         if(!root){
             return {};
         }
-        vector<int> ans;
-        queue<TreeNode* > q;
+        queue<TreeNode*>q;
         q.push(root);
+        vector<int>ans;
         while(!q.empty()){
             int sizee=q.size();
-            int val=INT_MIN;
+            int maxval=INT_MIN;
             for(int i=0;i<sizee;i++){
-                TreeNode* node=q.front();
+                TreeNode* temp=q.front();
                 q.pop();
-                val=max(val,node->val);
-                if(node->left){
-                    q.push(node->left);
+                if(temp->right){
+                    q.push(temp->right);
+
                 }
-                if(node->right){
-                    q.push(node->right);
+                if(temp->left){
+                    q.push(temp->left);
                 }
+                maxval=max(maxval, temp->val);
             }
-            ans.push_back(val);
+            ans.push_back(maxval);
         }
         return ans;
+
     }
 };
