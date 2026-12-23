@@ -1,16 +1,35 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        unordered_map<char,int>mapp;
-        int left=0;
-        int maxlen=0;
+        unordered_map<char, int >mapp;
+        int ans_size=0;
+        int temp=0;
+        int start=0;
         for(int i=0;i<s.length();i++){
-            if(mapp.count(s[i]) && mapp[s[i]]>=left){
-                left=mapp[s[i]]+1;
+            if(i==0){
+                temp++;
+                mapp[s[i]]=i;
+                ans_size=max(ans_size, temp);
+                continue;
             }
-            mapp[s[i]]=i;
-            maxlen=max(maxlen, i-left+1);
+            if(mapp.count(s[i])){
+                if(mapp[s[i]]>=start){
+                     ans_size=max(ans_size, temp);
+                     start=mapp[s[i]]+1;
+                     temp = i - start + 1;
+                     mapp[s[i]]=i;
+                     
+                }
+                else{
+                  temp++;
+                  mapp[s[i]]=i;
+                }
+            }
+            else{
+                temp++;
+                mapp[s[i]]=i;
+            }
         }
-        return maxlen;
+        return max(ans_size,temp);
     }
 };
