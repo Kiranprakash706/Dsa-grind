@@ -13,17 +13,23 @@ class Solution {
 public:
 int maxval=INT_MIN;
 int helper(TreeNode* root){
-    if(!root){
-        return 0;
-    }
-    int leftii=max(0,helper(root->left));
-    int rightii=max(0,helper(root->right));
-    maxval=max(maxval,root->val+leftii+rightii);
-    return root->val+max(leftii, rightii);
+    if(!root){return 0;}
+     
+     int leftii=helper(root->left);
+     int righti=helper(root->right);
+     int temp=max(leftii, righti)+root->val;
+        int sum=leftii+righti+root->val;
+        int sum_next=max(sum, max(temp, root->val));
+        maxval=max(maxval, sum_next);
+        return max(temp, root->val);
 
 }
     int maxPathSum(TreeNode* root) {
-        int a= helper(root);
-        return maxval;
+       if(!root){
+        return 0;
+       } 
+       int ans=helper(root);
+       return maxval;
+
     }
 };
