@@ -9,56 +9,57 @@
  */
 class Solution {
 public:
-void helper(TreeNode* root,unordered_map<TreeNode*, TreeNode* >&parent_track){
+void helper(TreeNode* root, unordered_map<TreeNode* , TreeNode*> &mapp){
     queue<TreeNode*>q;
     q.push(root);
     while(!q.empty()){
         int sizee=q.size();
-        TreeNode* curr=q.front();
-        q.pop();
-       
-            if(curr->left){
-                q.push(curr->left);
-                parent_track[curr->left]=curr;
+        for(int i=0;i<sizee;i++){
+            TreeNode* temp=q.front();
+            q.pop();
+            if(temp->left){
+                q.push(temp->left);
+                mapp[temp->left]=temp;
             }
-            if(curr->right){
-                q.push(curr->right);
-                parent_track[curr->right]=curr;
+            if(temp->right){
+                q.push(temp->right);
+                mapp[temp->right]=temp;
             }
+        }
         
     }
-
 }
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
-        unordered_map<TreeNode* , TreeNode*>parent_track;
-        helper(root, parent_track);
-        vector<int>ans;
-        unordered_map<TreeNode* , bool>visited;
-        queue<pair<TreeNode* , int>>q;
+        unordered_map<TreeNode* , TreeNode*>mapp;
+        helper(root,mapp);
+        unordered_map<TreeNode*, bool>visited;
+        queue<pair<TreeNode*, int>>q;
         q.push({target, k});
         visited[target]=true;
+        vector<int>ans;
         while(!q.empty()){
             int sizee=q.size();
             for(int i=0;i<sizee;i++){
-                pair<TreeNode* , int> pp=q.front();
-                q.pop();
-                if(pp.second==0){
-                    ans.push_back(pp.first->val);
-                }
-                if(pp.first->left && !visited[pp.first->left]){
-                    q.push({pp.first->left, pp.second-1});
-                    visited[pp.first->left]=true;
-                }
-                if(pp.first->right && !visited[pp.first->right]){
-                    q.push({pp.first->right,pp.second-1});
-                    visited[pp.first->right]=true;
-                }
-                if(parent_track.find(pp.first)!=parent_track.end() &&!visited[parent_track[pp.first]] ){
-                    q.push({parent_track[pp.first], pp.second-1});
-                    visited[parent_track[pp.first]]=true;
-                }
+            if(q.front().second==0){
+                ans.push_back(q.front().first->val);
+
+            }
+            if(q.front().first->left && !visited[q.front().first->left]){
+                q.push({q.front().first->left, q.front().second-1});
+                visited[q.front().first->left]=true;
+            }
+            if(q.front().first->right && !visited[q.front().first->right]){
+                q.push({q.front().first->right, q.front().second-1});
+                visited[q.front().first->right]=true;
+            }
+            if(mapp.count(q.front().first) && !visited[mapp[q.front().first]]){
+                q.push({mapp[q.front().first], q.front().second-1});
+                visited[mapp[q.front().first]]=true;
+            }
+            q.pop();
             }
         }
         return ans;
+
     }
 };
