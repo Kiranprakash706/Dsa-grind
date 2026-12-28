@@ -11,35 +11,41 @@
  */
 class Solution {
 public:
-TreeNode* todelete(TreeNode* root, unordered_set<int>&st,vector<TreeNode* > &ans){
+void delete_node(TreeNode*& root, vector<TreeNode*>&ans, unordered_map<int , int>&mapp){
     if(!root){
-        return NULL;
+        return;
     }
-   root->left= todelete(root->left, st, ans);
-    root->right=todelete(root->right, st, ans);
-    if(st.find(root->val)!=st.end()){
+    delete_node(root->left, ans, mapp);
+    delete_node(root->right,ans, mapp);
+    if(mapp.count(root->val)){
         if(root->left){
             ans.push_back(root->left);
-
+            
         }
         if(root->right){
             ans.push_back(root->right);
         }
-       
-        return NULL;
+        mapp.erase(root->val);
+            delete(root);
+            root=NULL;
+            
+        
     }
     else{
-        return root;
+        return;
     }
 }
     vector<TreeNode*> delNodes(TreeNode* root, vector<int>& to_delete) {
         if(!root){
             return {};
         }
-        unordered_set<int >st(to_delete.begin(), to_delete.end());
+        unordered_map<int,int>mapp;
+        for(int i=0;i<to_delete.size();i++){
+            mapp[to_delete[i]]=i;
+        }
         vector<TreeNode*>ans;
-        todelete(root, st, ans);
-        if(st.find(root->val)==st.end()){
+        delete_node(root, ans,mapp);
+        if(root){
             ans.push_back(root);
         }
         return ans;
