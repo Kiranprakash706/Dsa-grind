@@ -11,21 +11,27 @@
  */
 class Solution {
 public:
-unordered_map<string , int >mapp;
-vector<TreeNode* >ans;
+vector<TreeNode*>ans;
+unordered_map<string, int>mapp;
 string helper(TreeNode* root){
-if(!root){
-    return "" ;
-}
-string s=to_string(root->val)+','+helper(root->left)+','+ helper(root->right);
-mapp[s]++;
-if(mapp[s]==2){
-    ans.push_back(root);
-}
-return s;
+    if(!root){
+        return "#";
+    }
+   string leftii= helper(root->left);
+   string rightii=helper(root->right);
+    string temp=to_string(root->val);
+    temp=temp+',';
+    temp+=leftii;
+    temp+=',';
+    temp+=rightii;
+    mapp[temp]++;
+    if(mapp[temp]==2){
+        ans.push_back(root);
+    }
+    return temp;
 }
     vector<TreeNode*> findDuplicateSubtrees(TreeNode* root) {
-         helper(root);
+        string v=helper(root);
         return ans;
     }
 };
